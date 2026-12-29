@@ -1,6 +1,6 @@
 # code-insight
 
-Part of [skill-hive](https://github.com/hashgesh/skill-hive): agent skills for Claude Code and OpenCode.
+Part of [skill-hive](https://github.com/hashgesh/skill-hive): agent skills for Claude Code, OpenCode and Mandrill.
 
 Agent skills for understanding a codebase: a guided tour of an unfamiliar repository (stack, commands, directory map, entry points, reading list) and code archaeology that explains why code looks the way it does from git history, pull requests and issues.
 

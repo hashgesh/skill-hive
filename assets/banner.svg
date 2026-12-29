@@ -79,7 +79,7 @@
     <text x="0" y="300" font-family="'Share Tech Mono', Consolas, monospace" font-weight="700"
           font-size="96" letter-spacing="2" fill="#fff3d6">skill<tspan fill="#ffb300">-</tspan>hive</text>
     <text x="4" y="350" font-family="'Share Tech Mono', Consolas, monospace" font-size="22"
-          letter-spacing="1" fill="#a88c58">agent skills for Claude Code and OpenCode</text>
+          letter-spacing="1" fill="#a88c58">agent skills for Claude Code, OpenCode and Mandrill</text>
     <text x="4" y="385" font-family="'Share Tech Mono', Consolas, monospace" font-size="16"
           letter-spacing="0.5" fill="#6e5a36">git workflow &#183; code quality &#183; code insight</text>
   </g>

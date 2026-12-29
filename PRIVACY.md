@@ -1,6 +1,6 @@
 # Privacy
 
-skill-hive is a set of agent skills: Markdown instructions that your AI coding agent (Claude Code or OpenCode) reads. It has no server, no telemetry and no account. **skill-hive itself collects, stores and sends no data.**
+skill-hive is a set of agent skills: Markdown instructions that your AI coding agent (Claude Code, OpenCode or Mandrill) reads. It has no server, no telemetry and no account. **skill-hive itself collects, stores and sends no data.**
 
 What the skills do depends on the tools they ask your agent to run, on your machine and under your own accounts:
 

@@ -1,31 +1,32 @@
 <div align="center">
-  <img src="assets/banner.svg" width="800" alt="skill-hive — agent skills for Claude Code and OpenCode"/>
-  <p>Skills for git workflow, code quality and code understanding, for <b>Claude Code</b> and <b>OpenCode</b></p>
+  <img src="assets/banner.svg" width="800" alt="skill-hive — agent skills for Claude Code, OpenCode and Mandrill"/>
+  <p>Skills for git workflow, code quality and code understanding, for <b>Claude Code</b>, <b>OpenCode</b> and <b>Mandrill</b></p>
   <p>
     <a href="https://github.com/hashgesh/skill-hive/actions/workflows/validate.yml"><img src="https://github.com/hashgesh/skill-hive/actions/workflows/validate.yml/badge.svg?branch=main" alt="validate"/></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"/></a>
     <img src="https://img.shields.io/badge/skills-13-orange.svg" alt="13 skills"/>
     <img src="https://img.shields.io/badge/Claude%20Code-plugin%20marketplace-8A2BE2.svg" alt="Claude Code plugin marketplace"/>
     <img src="https://img.shields.io/badge/OpenCode-compatible-2ea44f.svg" alt="OpenCode compatible"/>
+    <a href="https://github.com/hashgesh/mandrill"><img src="https://img.shields.io/badge/Mandrill-compatible-2ea44f.svg" alt="Mandrill compatible"/></a>
   </p>
 </div>
 
 ## Why skill-hive?
 
-- **One source, two agents.** Each skill is a single `SKILL.md` that Claude Code (as a plugin marketplace) and OpenCode load as-is — no per-tool copies to drift apart.
+- **One source, three agents.** Each skill is a single `SKILL.md` that Claude Code (as a plugin marketplace), OpenCode and [Mandrill](https://github.com/hashgesh/mandrill) load as-is — no per-tool copies to drift apart.
 - **Wraps real tools instead of guessing.** Skills drive `git-cliff`, `gh`/`glab`, `ast-grep`, `clang-tidy`, `ruff`, `eslint`, `lizard`, `scc` and friends; each one checks that its tool is installed and shows the install command if not.
 - **Validated in CI.** Every push checks frontmatter, marketplace membership and the README table, runs `claude plugin validate --strict`, and tests the changelog skill's `cliff.toml` with git-cliff.
 
 ## Install with an AI agent
 
-Paste this into Claude Code or OpenCode and it will install skill-hive for you (it asks before changing anything):
+Paste this into Claude Code, OpenCode or Mandrill and it will install skill-hive for you (it asks before changing anything):
 
 ```text
 Install skill-hive for me by following the instructions at
 https://raw.githubusercontent.com/hashgesh/skill-hive/main/INSTALL.md
 ```
 
-[INSTALL.md](INSTALL.md) covers both tools: the Claude Code marketplace, the OpenCode config, verification, optional CLI tools, updating and uninstalling. The manual steps are below.
+[INSTALL.md](INSTALL.md) covers all three tools: the Claude Code marketplace, the OpenCode config, the Mandrill commands, verification, optional CLI tools, updating and uninstalling. The manual steps are below.
 
 ## Try it
 
@@ -43,7 +44,7 @@ Once installed, just ask — the agent picks the skill from its description:
 
 ## Skills
 
-The skills are grouped into three plugins, one folder each: `plugins/<plugin>/skills/<name>/SKILL.md`. The same files are used by both tools.
+The skills are grouped into three plugins, one folder each: `plugins/<plugin>/skills/<name>/SKILL.md`. The same files are used by all three tools.
 
 | Skill | Plugin | Description | Requires |
 |-------|--------|-------------|----------|
@@ -97,3 +98,22 @@ Clone the repo and add the `skills/` directory of each plugin you want to the `s
 ```
 
 OpenCode loads `<dir>/<skill-name>/SKILL.md` directly, so the active skills follow the checked-out branch; update with `git pull`. Restart OpenCode (and `opencode serve --service`, if you run it), then check with `opencode api GET /api/skill`: every skill-hive skill's `path` should be under `plugins/` in your clone. A path that doesn't exist is ignored silently, and the first answer after a restart can be empty, so ask again after a few seconds.
+
+## Mandrill (manual)
+
+[Mandrill](https://github.com/hashgesh/mandrill) adds the skills straight from the repository:
+
+```bash
+mandrill skill add hashgesh/skill-hive
+```
+
+Or pick plugins from the marketplace instead (use one way or the other, not both):
+
+```bash
+mandrill skill marketplace add hashgesh/skill-hive
+mandrill skill install git-workflow@skill-hive
+mandrill skill install code-quality@skill-hive
+mandrill skill install code-insight@skill-hive
+```
+
+In the TUI and the desktop app the same commands start with `/skills`, e.g. `/skills add hashgesh/skill-hive`. Add `--project` to keep the skills in the project's `.mandrill/skills/`. Check with `mandrill skill list` and update with `mandrill skill update`.

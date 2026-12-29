@@ -1,9 +1,9 @@
 # skill-hive — installation guide for AI agents
 
-> **You are an AI coding agent (Claude Code, OpenCode, or similar) and the user asked you to install skill-hive.**
+> **You are an AI coding agent (Claude Code, OpenCode, Mandrill, or similar) and the user asked you to install skill-hive.**
 > Follow these steps in order. Run the commands yourself, but **ask the user before every step that changes their machine or config**, and show what you will change. Never use `sudo` without asking. At the end, report exactly what was installed and where.
 
-skill-hive is a set of agent skills (`plugins/<plugin>/skills/<name>/SKILL.md`) that work in both **Claude Code** and **OpenCode**:
+skill-hive is a set of agent skills (`plugins/<plugin>/skills/<name>/SKILL.md`) that work in **Claude Code**, **OpenCode** and **[Mandrill](https://github.com/hashgesh/mandrill)**:
 
 | Plugin (Claude Code) | Skills |
 |----------------------|--------|
@@ -22,15 +22,16 @@ Run:
 ```bash
 claude --version
 opencode --version
+mandrill --version
 git --version
 ```
 
-Tell the user which of Claude Code and OpenCode are installed, then ask:
+Tell the user which of Claude Code, OpenCode and Mandrill are installed, then ask:
 
-1. **Install for which tool(s)?** Claude Code, OpenCode, or both (offer only the installed ones).
-2. **Which plugins?** Any of `git-workflow`, `code-quality`, `code-insight` (default: all three). The same choice applies to Claude Code and OpenCode.
+1. **Install for which tool(s)?** Claude Code, OpenCode, Mandrill, or any combination (offer only the installed ones).
+2. **Which plugins?** Any of `git-workflow`, `code-quality`, `code-insight` (default: all three). The same choice applies to every tool.
 
-If neither tool is installed, stop and tell the user to install one first.
+If none of them is installed, stop and tell the user to install one first.
 
 ## Step 2 — Claude Code
 
@@ -116,7 +117,36 @@ OpenCode loads skills from directories listed in its config, so it needs a local
 
 > **Don't** symlink skill-hive into `~/.claude/skills` when Claude Code has the plugins installed: OpenCode also reads `~/.claude/skills`, but Claude Code would then load every skill twice (once from the plugin, once as a personal skill).
 
-## Step 4 — Optional CLI tools
+## Step 4 — Mandrill
+
+Skip if the user didn't choose Mandrill.
+
+1. Add the skills. For **all three plugins**, one command is enough (safe to re-run):
+
+   ```bash
+   mandrill skill add hashgesh/skill-hive
+   ```
+
+   For **only some plugins**, add the marketplace and install the chosen ones instead:
+
+   ```bash
+   mandrill skill marketplace add hashgesh/skill-hive
+   mandrill skill install git-workflow@skill-hive
+   mandrill skill install code-quality@skill-hive
+   mandrill skill install code-insight@skill-hive
+   ```
+
+   Use one way or the other, not both. The skills are added for the user in every project; if the user wants them only for the current project, add `--project` to `skill add` or `skill install` (kept in the project's `.mandrill/skills/`).
+
+2. Verify:
+
+   ```bash
+   mandrill skill list
+   ```
+
+   Every chosen plugin's skills must be listed as `<plugin>:<skill>`, e.g. `git-workflow:changelog` (13 when all three are chosen).
+
+## Step 5 — Optional CLI tools
 
 The skills call external CLIs and check for them at run time, so nothing breaks if they are missing. Show the user this table, mark which tools are already on PATH (`command -v <tool>`), and offer to install the missing ones for the skills they care about. Ask before installing anything.
 
@@ -134,12 +164,13 @@ The skills call external CLIs and check for them at run time, so nothing breaks 
 
 `conventional-commit` only needs `git`; `branch` needs only `git`, and uses `gh` to read and link issues when available.
 
-## Step 5 — Report
+## Step 6 — Report
 
 Summarize for the user:
 
 - Claude Code: marketplace added (yes/no), plugins installed and their scope, result of `claude plugin details`
 - OpenCode: clone location, config file and the paths you added, number of skill-hive skills in `opencode api GET /api/skill` and the folder their `path` points to
+- Mandrill: how the skills were added (whole repository or which plugins), scope, number of skill-hive skills in `mandrill skill list`
 - CLI tools installed or still missing
 - What to restart
 
@@ -149,8 +180,10 @@ Summarize for the user:
 
 - **Claude Code:** `claude plugin marketplace update skill-hive`, then `claude plugin update git-workflow@skill-hive`, `claude plugin update code-quality@skill-hive` and `claude plugin update code-insight@skill-hive`; restart.
 - **OpenCode:** `git -C ~/.local/share/skill-hive pull --ff-only`; restart.
+- **Mandrill:** `mandrill skill update` (add `--project` for skills added with it).
 
 ## Uninstalling
 
 - **Claude Code:** `claude plugin uninstall git-workflow@skill-hive`, `claude plugin uninstall code-quality@skill-hive`, `claude plugin uninstall code-insight@skill-hive`, then `claude plugin marketplace remove skill-hive`.
 - **OpenCode:** remove the skill-hive path from `skills` in the config, then delete the clone (ask first).
+- **Mandrill:** `mandrill skill remove skill-hive`; if the plugins were installed from the marketplace, `mandrill skill remove <plugin>@skill-hive` for each, then `mandrill skill marketplace remove skill-hive`.

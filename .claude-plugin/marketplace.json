@@ -1,6 +1,6 @@
 {
   "name": "skill-hive",
-  "description": "Skills for git workflow automation, code quality and code understanding, shared between Claude Code and OpenCode",
+  "description": "Skills for git workflow automation, code quality and code understanding, shared between Claude Code, OpenCode and Mandrill",
   "owner": {
     "name": "hashgesh",
     "url": "https://github.com/hashgesh"

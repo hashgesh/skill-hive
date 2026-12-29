@@ -1,6 +1,6 @@
 # code-quality
 
-Part of [skill-hive](https://github.com/hashgesh/skill-hive): agent skills for Claude Code and OpenCode.
+Part of [skill-hive](https://github.com/hashgesh/skill-hive): agent skills for Claude Code, OpenCode and Mandrill.
 
 Agent skills that run real linters, formatters and type checkers instead of guessing: clang-format, clang-tidy and cppcheck for C/C++, ruff and mypy for Python, ESLint, Prettier and tsc for JavaScript/TypeScript, plus structural refactoring with ast-grep and a technical debt audit.
 
